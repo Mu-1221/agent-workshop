@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent 工坊"
+  short_description: "在新旧项目中布置轻量工坊，接手任务、复用工具并保留交付依据"
+  default_prompt: "请用 $agent-workshop 检查当前项目，按需布置工坊并接续已有任务。"

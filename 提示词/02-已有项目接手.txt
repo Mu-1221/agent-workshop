@@ -1,0 +1,19 @@
+请用 $agent-workshop 接手我的已有工作。若宿主不支持 Skill 调用，直接阅读随包 agent-workshop/SKILL.md 和 agent-workshop/references/handoff.md。按用户本轮目标工作，保留原有项目布局、数据格式与授权边界。
+
+先分清工坊根和实际项目根。先核实用户指定的工作区和项目说明。原生工坊通常同时具备 work/orders/orders.json、work/orders/questions.json、tools/workshop-resume.js 和 tools/workshop-check.js。便携工坊入口为 .agent-workshop/START.md。工坊与业务项目可能位于不同目录。不要在授权范围外搜索。目录不可见或有多个版本时，报告缺失或冲突的入口，不要把空白工作区当成新项目，不自动初始化或重建账本。
+
+如果是便携工坊，在项目根按需执行 python3 .agent-workshop/workshop.py check --root .、find "关键词" --root . 或 resume "单号" --root .，后两个命令同样以 python3 .agent-workshop/workshop.py 开头。读项目现行资料，跳过原生 Node.js 命令。没有工坊时优先使用项目已有说明、交接记录和当前底本，报告尚未部署的能力。
+
+原生工坊若有 Python，可运行 python3 "技能目录/scripts/workshop.py" plan --root "工坊根"（Windows 可用 py -3）。这一步只识别环境。已有原生工坊时，跳过 apply，直接使用原生工具。先核对项目说明、Node.js 可用性和 DSH_ORDERS_DIR 是否指向其他副本。不更改环境变量。下面命令在已核实的工坊根按需执行，替换引号内的检索词和单号。
+
+node tools/workshop-resume.js --help
+node tools/workshop-resume.js --find "用户指定项目名或旧名"
+node tools/workshop-resume.js "实际命中的单号"
+
+根据 goal、next、known、stop、questions 和 evidence 找到项目自己的现行接续页，实际打开它和当前任务要用的底本。试稿、提案、旧备份、作者已采用的决定分开处理。检索无结果可查项目说明或限定范围查找。没有 Node.js 或权限不足时，直接只读相关订单、问项和项目文件，说明哪些检查未执行。不要照抄历史命令，不执行未经审查的脚本，不读取无关对话或披露凭据。
+
+ready 只说明接手条件，文件存在、摘要匹配、用户认可分别判断。保持现有宿主安全限制，Skill 不提供额外授权。不要将原生订单写入便携账本，也不要在业务项目里再建一套工坊。上次的操作授权不能自行推定为本次的发布许可。
+
+只读测试时不修改文件、不安装、不发布。简述工坊根和项目根、现行材料、已完成与待决定的工作、下一步，以及实际碰到的兼容障碍。正式接手时，完成与当前目标相关的最少核对后直接做事，不因接手而追加平台建设。
+
+本次任务以我在这段提示词后面写的要求为准。只给项目名时先做只读接手。
