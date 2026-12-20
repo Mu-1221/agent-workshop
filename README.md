@@ -4,6 +4,23 @@
 
 一个面向跨会话协作的便携 Skill。把决定、成果、依据和还没解决的问题留在项目里。换一次对话，换一个模型，甚至中途断线，接手者都能从普通文件里找回工作进度。
 
+## [⬇️ 点击直接下载 Agent 工坊 ZIP · v0.1.0-beta.2](https://github.com/Mu-1221/agent-workshop/releases/download/v0.1.0-beta.2/Agent-Workshop-v0.1.0-beta.2.zip)
+
+**不用自己解压，也不用敲命令。** 用能读写文件、运行命令的 AI 助手打开你的项目文件夹。把下载的 ZIP 拖进对话，再复制下面整段发给它。AI 能联网时，可以跳过下载，直接发这段话。
+
+```text
+请帮我把 Agent 工坊部署到当前打开的项目。项目目录不明确时先问我。
+优先用我附上的 ZIP；没有附件就从这里下载：
+https://github.com/Mu-1221/agent-workshop/releases/download/v0.1.0-beta.2/Agent-Workshop-v0.1.0-beta.2.zip
+先核对 ZIP 的 SHA-256，必须与下面一致，不符就停止：
+6c9380c1425145a2aaee311466603a60d0a5c9786a7c9ca51c38faf57c8cb71a
+安全解压到新的临时目录，找到包内的 agent-workshop/SKILL.md 和 提示词/01-新项目部署.txt。
+按说明先检查项目，再完成部署和验证。保留已有工作，不覆盖冲突文件，不改全局设置。
+请告诉我部署位置、检查结果，以及下次开新对话该说什么。无法操作本地文件时请说明。
+```
+
+部署只针对当前项目。普通项目会新增 `.agent-workshop` 文件夹。纯聊天助手无法直接操作你的电脑。仅限非商业使用，另有 [Anthropic 排除条款](https://github.com/Mu-1221/agent-workshop/blob/v0.1.0-beta.2/LICENSE)。
+
 [快速试用](#先试一次不安装) · [核心思想](#工坊的核心思想) · [已有项目接手](提示词/02-已有项目接手.txt) · [参与讨论](https://github.com/Mu-1221/agent-workshop/discussions) · [非商业许可](LICENSE)
 
 ## 工坊的核心思想
@@ -96,4 +113,8 @@ plan 只读。apply 在普通项目下新建 .agent-workshop，已有同名冲�
 
 ## 使用许可
 
-**源码公开，仅限非商业使用。** 本项目采用[自定义非商业许可 1.0](LICENSE)，允许非商业使用、研究、修改和按许可分发。未经另行书面授权，禁止商用。提交贡献时，请确认你有权按本项目许可提供这些内容。由于限制商业用途，本项目不符合 [OSI 的开源定义](https://opensource.org/osd)。
+**源码公开，仅限非商业使用。** 自 v0.1.0-beta.2 起采用[工坊非商业使用许可 1.1](LICENSE)。未经另行书面授权，禁止商用。
+
+本版同时纳入 [MITNC-1.0 第 2 条](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE) 的 Anthropic 排除规定，涵盖关联方、代表其行事者及其控制的系统。独立用户仍可为自己的非商业用途选择工具，相关服务商不会因此获得保留材料、训练或评估等权利。MITNC 的宽泛商业授权不适用于工坊。完整条件及例外以 LICENSE 为准。
+
+提交贡献时，请确认你有权按项目许可提供这些内容。本项目不符合 [OSI 的开源定义](https://opensource.org/osd)。
