@@ -151,6 +151,10 @@ def main():
         if o['status']=='accepted':
             strings(o,['confirmation'])
             if waiting: raise ValueError('已收单仍有未答项 '+ident)
+            refs_for_order=[e for e in proof if e['order']==ident]
+            if not refs_for_order or any(not e.get('sha256') for e in refs_for_order):
+                print('已收单缺少可复核摘要',ident)
+                pending=True
         pending |= bool(waiting) or o['status']=='parked'
         print(json.dumps(o,ensure_ascii=False),'待答',waiting)
         for item in (e for e in proof if e['order']==ident):

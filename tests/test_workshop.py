@@ -78,3 +78,18 @@ class Workshop(unittest.TestCase):
         self.command("check", 0, "draft.txt 摘要匹配")
         draft.write_bytes(b"two")
         self.command("check", 2, "draft.txt 内容变化")
+
+    def test_accepted_without_digest(self):
+        self.deploy()
+        order = dict(id="a", goal="draft", status="accepted", next="archive",
+                     acceptance="review", stop="hold", confirmation="reviewed")
+        (self.home / "orders/orders.json").write_text(json.dumps([order]), encoding="utf8")
+        self.command("check", 2, "缺少可复核摘要")
+        (self.root / "draft.txt").write_bytes(b"ok")
+        evidence = dict(order="a", path="draft.txt", claim="draft")
+        path = self.home / "ledger/evidence.json"
+        path.write_text(json.dumps([evidence]), encoding="utf8")
+        self.command("check", 2, "缺少可复核摘要")
+        evidence["sha256"] = hashlib.sha256(b"ok").hexdigest()
+        path.write_text(json.dumps([evidence]), encoding="utf8")
+        self.command("check", 0, "摘要匹配")

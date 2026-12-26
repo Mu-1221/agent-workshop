@@ -6,22 +6,22 @@
 
 一个面向跨会话协作的便携 Skill。把决定、成果、依据和还没解决的问题留在项目里。换一次对话，换一个模型，甚至中途断线，接手者都能从普通文件里找回工作进度。
 
-## [⬇️ 点击直接下载 Agent 工坊 ZIP · v0.1.0-beta.2](https://github.com/Mu-1221/agent-workshop/releases/download/v0.1.0-beta.2/Agent-Workshop-v0.1.0-beta.2.zip)
+## [⬇️ 点击直接下载 Agent 工坊 ZIP · v0.1.0-beta.3](https://github.com/Mu-1221/agent-workshop/releases/download/v0.1.0-beta.3/Agent-Workshop-v0.1.0-beta.3.zip)
 
 **不用自己解压，也不用敲命令。** 用能读写文件、运行命令的 AI 助手打开你的项目文件夹。把下载的 ZIP 拖进对话，再复制下面整段发给它。AI 能联网时，可以跳过下载，直接发这段话。
 
 ```text
 请帮我把 Agent 工坊部署到当前打开的项目。项目目录不明确时先问我。
 优先用我附上的 ZIP；没有附件就从这里下载：
-https://github.com/Mu-1221/agent-workshop/releases/download/v0.1.0-beta.2/Agent-Workshop-v0.1.0-beta.2.zip
+https://github.com/Mu-1221/agent-workshop/releases/download/v0.1.0-beta.3/Agent-Workshop-v0.1.0-beta.3.zip
 先核对 ZIP 的 SHA-256，必须与下面一致，不符就停止：
-6c9380c1425145a2aaee311466603a60d0a5c9786a7c9ca51c38faf57c8cb71a
+01bf9a94d26637e58237ba14e10a4ff4c8b53c1de95fc4588e7d39d2bbe807d8
 安全解压到新的临时目录，找到包内的 agent-workshop/SKILL.md 和 提示词/01-新项目部署.txt。
 按说明先检查项目，再完成部署和验证。保留已有工作，不覆盖冲突文件，不改全局设置。
 请告诉我部署位置、检查结果，以及下次开新对话该说什么。无法操作本地文件时请说明。
 ```
 
-部署只针对当前项目。普通项目会新增 `.agent-workshop` 文件夹。纯聊天助手无法直接操作你的电脑。仅限非商业使用，另有 [Anthropic 排除条款](https://github.com/Mu-1221/agent-workshop/blob/v0.1.0-beta.2/LICENSE)。
+部署只针对当前项目。普通项目会新增 `.agent-workshop` 文件夹。纯聊天助手无法直接操作你的电脑。仅限非商业使用，另有 [Anthropic 排除条款](https://github.com/Mu-1221/agent-workshop/blob/v0.1.0-beta.3/LICENSE)。
 
 [快速试用](#先试一次不安装) · [核心思想](#工坊的核心思想) · [已有项目接手](提示词/02-已有项目接手.txt) · [参与讨论](https://github.com/Mu-1221/agent-workshop/discussions) · [非商业许可](LICENSE)
 
@@ -130,3 +130,7 @@ plan 只读。apply 在普通项目下新建 .agent-workshop，已有同名冲�
 ### 研究路径与边界
 
 从文件交接出发，逐步区分当前决定、历史讨论和可复用经验。后续可比较不同交接方式的遗漏与返工。 参见[跨项目研究笔记与原始论文](https://github.com/Mu-1221/agent-workflow-kit/blob/main/recall/RESEARCH.md)。这些是可对照的方法，未接入宿主的功能不计入本版能力。
+
+## v0.1.0-beta.3
+
+已收单缺少文件证据或任一证据缺少 SHA-256 时，check 和 resume 返回待复核（退出码 2）。不会改写旧订单。纯讨论类任务可附经确认的结论文件。
